@@ -6,13 +6,13 @@ bspc monitor eDP-1 -d I II III IV V
 bspc monitor DP-1 -d VI VII VIII X IX
 
 bspc config border_width                  0
-bspc config window_gap                   12
+bspc config window_gap                    0
 bspc config pointer_action1 resize_side
 
 bspc config split_ratio          0.625
 bspc config borderless_monocle   true
 bspc config gapless_monocle      true
-bspc rule -a '*' state=pseudo_tiled
+bspc rule -a '*' state=tiling
 bspc rule -a 'Firefox' state=tiling
 bspc rule -a 'emacs' state=tiling
 bspc rule -a 'pinentry*' state=floating
