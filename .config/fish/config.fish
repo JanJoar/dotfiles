@@ -16,5 +16,6 @@ alias cmatrix "cmatrix -b -C green"
 
 set PATH /usr/local/bin $PATH /sbin/ /usr/sbin/
 set -x PATH ~/.npm-packages/bin $PATH
+set -x PATH ~/.cargo/bin $PATH
 # Created by `pipx` on 2025-10-06 21:45:20
 set PATH $PATH /home/jovo/.local/bin
