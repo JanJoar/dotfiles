@@ -9,7 +9,7 @@
     padding = 16
     horizontal_padding = 16
     frame_width = 1
-    frame_color = "#cfcfcf"
+    frame_color = "#A988B0"
     separator_color = frame
     sort = yes
     idle_threshold = 120
@@ -33,25 +33,28 @@
     always_run_script = true
 
     # Text colors
-    foreground = "#000000"
-    background = "fffffff"
+    foreground = "#E8E3E3"
+    background = "#121212"
 
 [urgency_low]
-    # Green for low urgency
-    background = "#ffffff"
-    foreground = "#000000"
+    # Low urgency
+    background = "#151515"
+    foreground = "#BBB6B6"
+    frame_color = "#424242"
     timeout = 10
 
 [urgency_normal]
-    # Blue for normal urgency
-    background = "#ffffff"
-    foreground = "#000000"
+    # Normal urgency
+    background = "#121212"
+    foreground = "#E8E3E3"
+    frame_color = "#A988B0"
     timeout = 13
 
 [urgency_critical]
-    # Red/Magenta for critical urgency
-    background = "#ffffff"
-    foreground = "#950000"
+    # Critical urgency
+    background = "#121212"
+    foreground = "#b66467"
+    frame_color = "#b66467"
     timeout = 0
 
 [notification-sound]
