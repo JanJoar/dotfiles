@@ -5,8 +5,8 @@ pgrep -x sxhkd > /dev/null || sxhkd &
 bspc monitor eDP-1 -d I II III IV V
 bspc monitor DP-1 -d VI VII VIII X IX
 
-bspc config border_width                  0
-bspc config window_gap                    0
+bspc config border_width                  1
+bspc config window_gap                    5
 bspc config pointer_action1 resize_side
 
 bspc config split_ratio          0.625
@@ -15,9 +15,9 @@ bspc config gapless_monocle      true
 bspc rule -a '*' state=tiling
 bspc rule -a 'Firefox' state=tiling
 bspc rule -a 'emacs' state=tiling
-bspc rule -a 'pinentry*' state=floating
+bspc rule -a 'pinentry*' state=pseudo_tiling
 
-bspc config normal_border_color "#ffffff"
+bspc config normal_border_color "#cccccc"
 bspc config focused_border_color "#000000"
 
 exec ~/.screenlayout/laptop.sh &
@@ -28,11 +28,11 @@ exec feh --bg-fill /home/jovo/Documents/Chan/wallpapers/LightmodeWallpaper.png -
 exec mpDris2 &
 
 # Redshift  for Stockholm, Sweden
-# exec redshift -P -l 59.334591:18.063240 -t 6600:4500 &
+ exec redshift -P -l 59.334591:18.063240 -t 6600:4500 &
 
-# Redshift for Taipei, the Republic of China
-exec redshift -P -l 25.0330:121.5654 -t 6600:4500 &
-exec eww -c ~/.config/eww daemon &
-exec eww -c ~/.config/eww open bar &
+ # Redshift for Taipei, the Republic of China
+ # exec redshift -P -l 25.0330:121.5654 -t 6600:4500 &
+ exec eww -c ~/.config/eww daemon &
+ exec eww -c ~/.config/eww open bar &
 
-bspc config -m eDP-1 top_padding         38
+ bspc config -m eDP-1 top_padding         38
