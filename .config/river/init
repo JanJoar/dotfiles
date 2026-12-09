@@ -1,0 +1,82 @@
+#!/bin/sh
+# river init: ported from ~/.config/bspwm/bspwmrc and ~/.config/sxhkd/sxhkdrc
+# Monocle layout intentionally omitted.
+
+export GTK_CSD=0
+. /etc/set-environment
+riverctl keyboard-layout se
+
+# Terminal / launchers
+riverctl map normal Mod4 C spawn kitty
+riverctl map normal Mod4 Return spawn kitty
+riverctl map normal Mod4 Space spawn "rofi -show run"
+riverctl map normal Mod4 E spawn "emacsclient -r"
+riverctl map normal Mod4+Control F spawn firefox
+
+# Screenshot (needs grim + slurp)
+riverctl map normal None Print spawn 'grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +%Y-%m-%d-%H-%M).png'
+
+# Lock
+riverctl map normal Mod4 L spawn "swaylock -f"
+
+# Window management
+riverctl map normal Mod4 Q close
+riverctl map normal Mod4+Alt Q exit
+riverctl map normal Mod4 F toggle-fullscreen
+riverctl map normal Mod4 T toggle-float
+riverctl map normal Mod4 O focus-view next
+
+# Focus by direction (bspwm: super + arrows; shift variant swaps)
+riverctl map normal Mod4 Left focus-view left
+riverctl map normal Mod4 Right focus-view right
+riverctl map normal Mod4 Up focus-view up
+riverctl map normal Mod4 Down focus-view down
+riverctl map normal Mod4+Shift Left swap left
+riverctl map normal Mod4+Shift Right swap right
+riverctl map normal Mod4+Shift Up swap up
+riverctl map normal Mod4+Shift Down swap down
+
+# Tags (river's version of bspwm desktops 1-9 and 0 for 10)
+for i in 1 2 3 4 5 6 7 8 9; do
+    tags=$((1 << (i - 1)))
+    riverctl map normal Mod4 "$i" set-focused-tags $tags
+    riverctl map normal Mod4+Shift "$i" set-view-tags $tags
+done
+riverctl map normal Mod4 0 set-focused-tags $((1 << 31))
+riverctl map normal Mod4+Shift 0 set-view-tags $((1 << 31))
+
+# Outputs (bspwm: eDP-1 and DP-1)
+riverctl map normal Mod4+Control Left focus-output left
+riverctl map normal Mod4+Control Right focus-output right
+riverctl map normal Mod4+Shift+Control Left send-to-output left
+riverctl map normal Mod4+Shift+Control Right send-to-output right
+
+# Borders and rules
+riverctl border-width 1
+riverctl border-color-focused 0xaaaaaa
+riverctl border-color-unfocused 0x555555
+riverctl rule-add -app-id 'pinentry*' float
+
+# Pointer: Super + drag moves/resizes, like bspwm pointer_action1 resize_side
+riverctl map-pointer normal Mod4 BTN_LEFT move-view
+riverctl map-pointer normal Mod4 BTN_RIGHT resize-view
+
+# Layout: rivertile with bspwm's gap and split ratio
+riverctl default-layout rivertile
+rivertile -view-padding 5 -outer-padding 5 -main-ratio 0.375 &
+
+# Screen layout (eDP-1 above DP-1)
+$HOME/.screenlayout/laptop-river.sh &
+
+# Make display variables visible to systemd user services and D-Bus activation,
+# so dunst (org.freedesktop.Notifications) can start
+systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP
+systemctl --user start dunst
+
+# Background, night light, media, bar
+swaybg -i "$HOME/Documents/Chan/wallpapers/DarkmodeWallpaper.png" -m fill &
+wlsunset -l 59.334591 -L 18.063240 -t 4500 -T 6600 &
+mpDris2 &
+eww -c "$HOME/.config/eww" daemon
+eww -c "$HOME/.config/eww" open bar
