@@ -9,7 +9,7 @@
     padding = 16
     horizontal_padding = 16
     frame_width = 1
-    frame_color = "#A988B0"
+    frame_color = "#894E70"
     separator_color = frame
     sort = yes
     idle_threshold = 120
@@ -32,29 +32,29 @@
     icon_path = /usr/share/icons/gnome/16x16/status:/usr/share/icons/gnome/16x16/devices
     always_run_script = true
 
-    # Text colors
-    foreground = "#E8E3E3"
-    background = "#121212"
+    # Text colors  (Foxglove linen light, ~/programming/foxglove-themes)
+    foreground = "#121212"
+    background = "#ffffff"
 
 [urgency_low]
     # Low urgency
-    background = "#151515"
-    foreground = "#BBB6B6"
-    frame_color = "#424242"
+    background = "#f3f2ef"
+    foreground = "#61615e"
+    frame_color = "#b1b1ae"
     timeout = 10
 
 [urgency_normal]
     # Normal urgency
-    background = "#121212"
-    foreground = "#E8E3E3"
-    frame_color = "#A988B0"
+    background = "#ffffff"
+    foreground = "#121212"
+    frame_color = "#894e70"
     timeout = 13
 
 [urgency_critical]
     # Critical urgency
-    background = "#121212"
-    foreground = "#b66467"
-    frame_color = "#b66467"
+    background = "#feedec"
+    foreground = "#9a4844"
+    frame_color = "#9a4844"
     timeout = 0
 
 [notification-sound]
