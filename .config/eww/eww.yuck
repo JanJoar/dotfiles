@@ -36,11 +36,123 @@
                 (button :onclick "wmctrl -s 8" 9)))
 
 (defwidget music []
-           (box :class "music"
-                :orientation "h"
+           (button :class "music"
+                   :onclick "/home/jovo/.config/eww/scripts/musicpill.sh"
+                   (box :orientation "h"
+                        :space-evenly false
+                        :halign "center"
+                        {music-info.state != "" ? music-info.title : ""})))
+
+(defpoll music-info :interval "2s"
+         :initial "{\"state\":\"\",\"title\":\"Nothing playing\",\"artist\":\"\",\"album\":\"\",\"art\":\"/home/jovo/.cache/eww-musicpill/placeholder.png\",\"lyrics\":[]}"
+         "/home/jovo/.config/eww/scripts/musicpill.py")
+
+(defvar lyrics-open false)
+
+(defpoll music-progress :interval "1s"
+         :initial "{\"state\":\"\",\"position\":\"0:00\",\"duration\":\"0:00\",\"percent\":0}"
+         "/home/jovo/.config/eww/scripts/musicpill.py --progress")
+
+(defwidget musicpill []
+           (box :class "musicpill"
+                :orientation "v"
+                :halign "start"
+                :valign "start"
                 :space-evenly false
-                :halign "center"
-                {music != "" ? "${music}" : ""}))
+                (box :class "musicpill-card"
+                     :orientation "v"
+                     :halign "start"
+                     :valign "start"
+                     :space-evenly false
+                (box :class "musicpill-top"
+                     :orientation "h"
+                     :halign "start"
+                     :valign "start"
+                     :space-evenly false
+                     (box :class "musicpill-art"
+                          :halign "start"
+                          :valign "start"
+                          (image :class "musicpill-art-img"
+                                 :path {music-info.art}
+                                 :image-width 84
+                                 :image-height 84
+                                 :preserve-aspect-ratio true))
+                     (box :class "musicpill-info"
+                          :orientation "v"
+                          :halign "start"
+                          :valign "start"
+                          :hexpand true
+                          :space-evenly false
+                          (label :class "musicpill-title"
+                                 :xalign 0
+                                 :limit-width 24
+                                 :show-truncated true
+                                 :text {music-info.title})
+                          (label :class "musicpill-artist"
+                                 :xalign 0
+                                 :limit-width 24
+                                 :show-truncated true
+                                 :text {music-info.artist})
+                          (label :class "musicpill-album"
+                                 :xalign 0
+                                 :limit-width 24
+                                 :show-truncated true
+                                 :text {music-info.album})))
+                (box :class "musicpill-progress"
+                     :orientation "h"
+                     :space-evenly false
+                     :halign "start"
+                     (progress :class "musicpill-bar"
+                                :value {music-progress.percent}
+                                :hexpand true)
+                     (label :class "musicpill-time"
+                            :text "${music-progress.position} / ${music-progress.duration}"))
+                (box :class "musicpill-controls"
+                     :orientation "h"
+                     :space-evenly false
+                     :halign "start"
+                     (button :class "musicpill-ctrl"
+                             :onclick "/home/jovo/.config/eww/scripts/musicpill.py --action previous"
+                             "")
+                     (button :class "musicpill-ctrl"
+                             :onclick "/home/jovo/.config/eww/scripts/musicpill.py --action play-pause"
+                             {music-progress.state == "Playing" ? "" : ""})
+                     (button :class "musicpill-ctrl"
+                             :onclick "/home/jovo/.config/eww/scripts/musicpill.py --action next"
+                             "")
+                     (button :class "musicpill-ctrl musicpill-ctrl-text"
+                             :onclick "/home/jovo/.config/eww/scripts/musicpill_lyrics.sh"
+                             "LYRICS"))
+                (revealer :class "musicpill-revealer"
+                          :reveal {lyrics-open}
+                          :transition "slidedown"
+                          :reveal-duration "200ms"
+                          (box :class "musicpill-lyrics-panel"
+                               :orientation "v"
+                               :halign "start"
+                               :space-evenly false
+                               (scroll :class "musicpill-lyrics"
+                                       :vscroll true
+                                       :hscroll false
+                                       (box :class "musicpill-lyrics-inner"
+                                            :orientation "v"
+                                            :halign "start"
+                                            :space-evenly false
+                                            (for line in {music-info.lyrics}
+                                                 (label :class "musicpill-lyric"
+                                                        :xalign 0
+                                                        :wrap true
+                                                        :text {line.text})))))))))
+
+(defwindow musicpill
+           :monitor 0
+           :stacking "fg"
+           :focusable "none"
+           :windowtype "Dock"
+           :geometry (geometry :x "0%"
+                               :y "44px"
+                               :anchor "top center")
+           (musicpill))
 
 
 (defwidget metric [label value onchange]
@@ -102,9 +214,6 @@
          "/home/jovo/.config/eww/scripts/battery.sh")
 (defpoll battery-percentage :interval "30s"
          "cat /sys/class/power_supply/BAT*/capacity")
-
-(deflisten music :initial ""
-           "playerctl --follow metadata --format '{{ title }}' || true")
 
 (defpoll time :interval "10s"
          "date '+%a, %b %d ǀ %H:%M'")

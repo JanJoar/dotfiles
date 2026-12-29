@@ -2,7 +2,7 @@ $main-text-color: #000000;
 $bar-text-color: #e8e3e3;
 
 $secondary-text-color: #721045;
-$tertiary-text-color: #006800;
+$tertiary-text-color: #9a4844;
 
 $bar-bg-color: #000000;
 $main-bg-color: #ffffff;
@@ -23,6 +23,141 @@ $tertiary-bg-color: #151515;
 }
 
 // Styles on classes (see eww.yuck for more information)
+
+.music:hover {
+    color: $tertiary-text-color;
+}
+
+// Music pill
+.musicpill {
+    background-color: transparent;
+    min-width: 0px;
+}
+
+.musicpill-card {
+    background-color: $tertiary-bg-color;
+    color: $bar-text-color;
+    border: 1px solid rgba(232, 227, 227, 0.12);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    min-width: 0px;
+}
+
+.musicpill-top {
+    padding: 12px 12px 0 12px;
+}
+
+.musicpill-art {
+    margin-right: 12px;
+}
+
+.musicpill-art-img {
+    min-width: 84px;
+    min-height: 84px;
+}
+
+.musicpill-info {
+    min-width: 0px;
+}
+
+.musicpill-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: $bar-text-color;
+    min-width: 0px;
+}
+
+.musicpill-artist {
+    font-size: 12px;
+    color: $secondary-bg-color;
+    min-width: 0px;
+}
+
+.musicpill-album {
+    font-size: 11px;
+    color: $secondary-bg-color;
+    margin-bottom: 4px;
+    min-width: 0px;
+}
+
+.musicpill-note {
+    font-size: 11px;
+    color: $secondary-bg-color;
+    padding: 8px 12px 0 12px;
+}
+
+.musicpill-progress {
+    margin-top: 10px;
+    padding: 0 12px;
+    min-width: 0px;
+}
+
+.musicpill-bar {
+    min-width: 170px;
+}
+
+.musicpill-bar trough {
+    min-height: 3px;
+    border-radius: 2px;
+    background-color: rgba(232, 227, 227, 0.18);
+}
+
+.musicpill-bar progress {
+    min-height: 3px;
+    border-radius: 2px;
+    background-color: $tertiary-text-color;
+}
+
+.musicpill-time {
+    font-size: 11px;
+    color: $secondary-bg-color;
+    margin-left: 10px;
+}
+
+.musicpill-controls {
+    margin-top: 8px;
+    padding: 0 12px 12px 12px;
+}
+
+.musicpill-ctrl {
+    color: $secondary-bg-color;
+    margin-right: 14px;
+    padding: 2px 2px;
+}
+
+.musicpill-ctrl:hover {
+    color: $tertiary-text-color;
+}
+
+.musicpill-ctrl-text {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-right: 0px;
+    padding: 2px 4px;
+}
+
+.musicpill-revealer {
+    margin-top: 0px;
+}
+
+.musicpill-lyrics-panel {
+    background-color: #1e1e1e;
+    border-top: 1px solid #2b2b2b;
+}
+
+.musicpill-lyrics {
+    min-height: 140px;
+    min-width: 280px;
+}
+
+.musicpill-lyrics-inner {
+    padding: 8px 12px;
+}
+
+.musicpill-lyric {
+    font-size: 12px;
+    color: $bar-text-color;
+    min-width: 0px;
+}
 
 .sidestuff slider {
     all: unset;
